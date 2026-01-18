@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Regex Matcher</title>
+</head>
+<body>
+    <h2>Regex Matcher Tool</h2>
+    <form method="POST">
+        <label for="test_string">Enter Test String:</label><br>
+        <textarea name="test_string" rows="4" cols="50">{{ test_string or '' }}</textarea><br><br>
+        
+        <label for="regex">Enter Regular Expression:</label><br>
+        <input type="text" name="regex" value="{{ regex or '' }}" placeholder="e.g. \\d+"><br><br>
+        
+        <button type="submit">Submit</button>
+    </form>
+    
+    {% if matches is not none %}
+        <h3>Matched Strings:</h3>
+        {% if matches %}
+            <ul>
+            {% for m in matches %}
+                <li>{{ m }}</li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p>No matches found.</p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
